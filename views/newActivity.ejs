@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>New Activity</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Log a New Activity</h1>
+    <form action="/activities" method="post">
+        <label>Activity Type:<br><input type="text" name="activityType"/></label><br>
+        <label>City:<br><input type="text" name="city"/></label><br>
+        <label>Date:<br><input type="date" name="date"/></label><br>
+        <input type="submit" value="Save Activity"/>
+    </form>
+    <a href="/dashboard">Back to Dashboard</a>
+</body>
+</html>
