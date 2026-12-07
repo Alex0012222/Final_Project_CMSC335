@@ -33,6 +33,8 @@ app.use(
 );
 
 app.use(express.static(path.join(__dirname, "public")));
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
 
 
 
@@ -41,13 +43,22 @@ app.use(express.static(path.join(__dirname, "public")));
 const weatherRoutes = require("./routes/weatherRoutes");
 app.use("/api/weather", weatherRoutes);
 
+const pageRoutes = require("./routes/pageRoutes");
+app.use("/", pageRoutes);
+
+const activityRoutes = require("./routes/activityRoutes");
+app.use("/activities", activityRoutes);
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
 
+<<<<<<< HEAD
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 
 
+=======
+>>>>>>> 449f4f913994e717ed5ce5a0f5b6f0ccb444153b
 
