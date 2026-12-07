@@ -29,6 +29,15 @@ router.post("/login", (req, res) => {
   req.session.userId = "some_user_id";
   res.redirect("/dashboard");
 });
+router.post("/signup", (req, res) => {
+  const { name, password } = req.body;
+  if (!name || !password) {
+    return res.status(400).render("signup", { error: "Please enter both fields." });
+  }
+  // Create the user in the database (Member 2)
+  req.session.userId = "some_user_id";
+  res.redirect("/dashboard");
+});
 
 router.get("/dashboard", (req, res) => {
   if (!req.session.userId) {
