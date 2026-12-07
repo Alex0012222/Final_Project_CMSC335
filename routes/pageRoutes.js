@@ -7,6 +7,18 @@ router.get("/", (req, res) => {
   res.render("index");
 });
 
+// Added these two for the new two pages
+
+router.get("/login", (req, res) => {
+  res.render("login")
+});
+
+router.get("/signup", (req, res) => {
+  res.render("signup")
+});
+
+// ends here
+
 router.post("/login", (req, res) => {
   const { name, password } = req.body;
   if (!name || !password) {
