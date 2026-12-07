@@ -1,0 +1,234 @@
+
+.splitview{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.01rem;
+}
+
+
+.mainpgLeft{
+    background-image: url(/local/pic/beach2.png);
+
+    margin: -0.65%;
+    width: 85rem;
+    height: 40rem;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top left;
+
+    border-bottom-width: 0.2rem;
+    border-style: solid;
+    border-color: black;
+}
+
+.mainIcon{
+    margin-left: 2%;
+    margin-top: 2%;
+
+    border-width: 0.01rem;
+    border-style: solid;
+    border-color: black;
+    border-radius: 50rem;
+
+    width: 10rem;
+    height: 10rem;
+}
+
+.mainpgLeft > h1{
+    margin-top: 19rem;
+    color: aliceblue;
+    margin-left: 2%;
+    font-size: 2.5rem;
+}
+
+.titleapp {
+    color: rgb(68, 155, 255);
+}
+
+.titleapp:hover{
+    font-size: 3rem;
+    color: rgb(131, 189, 255);
+}
+
+.mainpgRight{
+    border-width: 0.2rem;
+    border-style: solid;
+    border-color: black;
+    size: cover, auto auto;
+
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top left;
+
+    background-blend-mode: color ;
+
+    background-color: rgb(255, 255, 255);
+
+
+    margin-top: -0.6%;
+    width: 70rem;
+    height: 39.9rem;
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+
+.profilePic{
+    border-width: 0.2rem;
+    border-style: solid;
+    border-color: black;
+    border-radius: 50rem;
+    margin-top: 0.5rem;
+    margin-left: 1rem;
+    height: 15rem;
+}
+
+
+#mainInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.sigloginfo{
+    margin-left: 0.5rem;
+    text-align: center;
+    font-family: "Bitcount Grid Double", sans-serif;
+    font-size: 1.5rem;
+}
+
+
+.buttonmain{
+    border-width: 0.01rem;
+    border-style: solid;
+    border-color: black;
+
+    border-radius: 2rem;
+    padding: 1.5rem;
+    background-color: cornflowerblue;
+    color: azure;
+
+    text-decoration: none;
+}
+
+.buttonmain:hover{
+    font-weight: bold;
+    padding: 1.7rem;
+}
+
+
+.mainFooter{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+    color: black;
+
+    margin-top: 1.5rem;
+    margin-left: 36rem;
+    
+    font-size: 1.5rem;
+
+    padding: 1rem;
+}
+
+.mainFooter > a{
+    text-decoration: none;
+    color: rgb(111, 111, 111);
+}
+
+.mainFooter > a:hover{
+    color: black;
+    text-decoration: underline;
+    font-size: 1.4rem;
+}
+
+.mainFooter > .link{
+    margin-top: -1rem;
+    font-size: 2rem;
+}
+
+
+
+/* SIGN UP PAGE STUFF HERE */
+
+.suGoBack{
+    margin-top: 1rem;
+    margin-left: -26rem;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: black;
+    font-size: 1.6rem;
+}
+
+.suGoBack:hover{
+    font-weight: bold;
+    color: black;
+    background-color: rgba(236, 236, 236, 0.829);
+    padding: 0.01rem;
+    padding-right: 0.95rem;
+    padding-left: 0.8rem;
+    border: none;
+    border-radius: 5rem;
+
+}
+
+.signUpForm{
+    margin-top: -2rem; 
+    font-family: "Bitcount Grid Double", sans-serif;
+    font-size: 1.4rem;
+    border: none;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.signUpForm > input {
+  border-radius: 6rem;
+  font-size: 16rem;
+}
+
+.suTitle{
+    margin-left: -14rem; 
+}
+
+
+.subottons{
+    font-family: "Bitcount Grid Double", sans-serif;
+    font-size: 1rem;
+    border-radius: 5rem;
+    padding: 0.45rem;
+}
+
+.subottons:hover{
+    color: rgb(44, 84, 217);
+    font-size: 1.1rem;
+}
+
+#suBoDiv{
+    margin-left: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2.5rem;
+}
+
+
+#logInBoDiv{
+    margin-left: 5.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2.5rem;
+}
+

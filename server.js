@@ -34,6 +34,10 @@ app.use(
 
 app.use(express.static(path.join(__dirname, "public")));
 
+
+
+
+
 const weatherRoutes = require("./routes/weatherRoutes");
 app.use("/api/weather", weatherRoutes);
 
@@ -43,3 +47,7 @@ app.listen(PORT, () => {
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+
+
+

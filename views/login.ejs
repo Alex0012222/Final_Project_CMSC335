@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<title>Log In</title>
+    <link rel="icon" type="image/png" href="pic/icon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="splitview">
+
+        <div class="mainpgLeft">
+            <img class="mainIcon" src="/pic/icon.ico">
+
+            <h1>WELCOME TO<br>
+            YOUR <strong class="titleapp">WEATHER</strong> APP</h1>
+
+        </div>
+
+        <div class="mainpgRight">
+
+            <a class="suGoBack" href="/">&lt;&nbsp;&nbsp;&nbsp;Go Back</a>
+            
+            <img class="profilePic" src="/pic/profile.png" alt="Sign in/Log in" >
+
+            <br>
+
+            <!-- The Form starts here -->
+
+            <form  action="/dashboard" method="post" >
+
+                <!-- You can add or remove fields here -->
+
+
+                <fieldset class="signUpForm">
+                    <Label class="suTitle">Log In</Label>
+                    <br>
+                    <label>Name:<br><input type="text" name="name" size="40rem" height="5rem" /></label>
+                    <br>
+                    <label>Email Address:<br><input type="email" name="email" size="40rem"></label>
+                    <br>
+                    <label>Phone Number:<br><input type="text" name="phoneNumber" size="40rem"/></label>
+                </fieldset>
+
+                <!-- ends here -->
+
+                <br>
+                <div id="logInBoDiv">
+                    <input type="reset" class="subottons"/>
+                    <input type="submit" value="Log In" class="subottons"/>
+                </div>
+                <br>
+            </form>
+
+        </div>
+
+
+    </div>
+    
+
+    <div class="mainFooter">
+        <p class="link">🔗</p>
+        <a href="about us">About us</a>
+        <a href="https://careers.mcdonalds.com/" target="_blank">Careers</a>
+        <a href="https://www.youtube.com/watch?v=N4KvafPbauw&list=RDN4KvafPbauw&start_radio=1" target="_blank">Help</a>
+    </div>
+
+
+    
+
+</body>
+
+</html>
