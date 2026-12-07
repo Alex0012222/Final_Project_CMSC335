@@ -1,25 +1,15 @@
 const mongoose = require("mongoose");
 
 const activity = new mongoose.Schema({
-   title: { type: String, required: true },
-   day: { type: String, required: true },
-   startTime: String,
-   endTime: String,
+  activityType: { type: String, required: true },
+  date: { type: String, required: true },
+  location: { type: String, required: true },
 });
 
 const User = new mongoose.Schema({
-   Name: {
-      type: String,
-      required: true,
-   },
-   Password: {
-      type: String,
-      required: true,
-   },
-   Schedule: {
-      type: [activity],
-      default: [],
-   },
+  Name: { type: String, required: true, unique: true },
+  Password: { type: String, required: true },
+  Schedule: { type: [activity], default: [] },
 });
 
 const user = mongoose.model("User", User);

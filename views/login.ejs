@@ -40,6 +40,9 @@
                 <fieldset class="signUpForm">
                     <Label class="suTitle">Log In</Label>
                     <br>
+                    <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
+                    <label>Name:<br><input type="text" name="name" size="40rem"/></label>
+                    <br>
                     <label>Password:<br><input type="password" name="password" size="40rem"/></label>
                     <br>
                 </fieldset>
