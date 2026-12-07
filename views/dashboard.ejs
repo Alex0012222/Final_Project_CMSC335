@@ -38,7 +38,7 @@
     <div class="urweather">
         <h2 class="DasSubtitles">What's on your Schedule</h2>
         <a href="/activities/new">+ Log New Activity</a>
-        <% if (user && user.Schedule && user.Schedule.length > 0) { %>
+        <% if (locals.user && user.Schedule && user.Schedule.length > 0) { %>
           <ul>
             <% user.Schedule.forEach(function(activity) { %>
               <li>
