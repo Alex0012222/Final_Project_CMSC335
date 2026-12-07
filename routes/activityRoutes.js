@@ -2,10 +2,7 @@
 
 const express = require("express");
 const router = express.Router();
-<<<<<<< Updated upstream
-=======
 const User = require("../models/profile");
->>>>>>> Stashed changes
 
 function requireAuth(req, res, next) {
   if (!req.session.userId) {

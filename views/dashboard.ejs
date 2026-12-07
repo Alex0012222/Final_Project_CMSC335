@@ -37,12 +37,21 @@
 
     <div class="urweather">
         <h2 class="DasSubtitles">What's on your Schedule</h2>
-
-        <!-- Add the user's activity schedule here -->
-        
-        <p style="font-size: 3rem; color: rgb(0, 202, 0);">
-            &lt;--- Add the user's activity schedule here ---&gt;
-        </p>
+        <a href="/activities/new">+ Log New Activity</a>
+        <% if (user && user.Schedule && user.Schedule.length > 0) { %>
+          <ul>
+            <% user.Schedule.forEach(function(activity) { %>
+              <li>
+                <strong><%= activity.activityType %></strong> — <%= activity.location %> on <%= activity.date %>
+                <form action="/activities/<%= activity._id %>/delete" method="post" style="display:inline;">
+                  <button type="submit">Delete</button>
+                </form>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <p>No activities logged yet.</p>
+        <% } %>
     </div>
 
 

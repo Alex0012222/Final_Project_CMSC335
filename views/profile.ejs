@@ -7,6 +7,10 @@
 </head>
 <body>
     <h1>Profile</h1>
+    <% if (user) { %>
+      <p><strong>Name:</strong> <%= user.Name %></p>
+      <p><strong>Activities logged:</strong> <%= user.Schedule.length %></p>
+    <% } %>
     <a href="/dashboard">Back to Dashboard</a>
 </body>
 </html>

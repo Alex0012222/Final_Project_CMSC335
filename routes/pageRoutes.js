@@ -2,11 +2,8 @@
 
 const express = require("express");
 const router = express.Router();
-<<<<<<< Updated upstream
-=======
 const bcrypt = require("bcrypt");
 const User = require("../models/profile");
->>>>>>> Stashed changes
 
 router.get("/", (req, res) => {
   res.render("index");
@@ -22,21 +19,6 @@ router.get("/signup", (req, res) => {
   res.render("signup", { error: null });
 });
 
-<<<<<<< Updated upstream
-// ends here
-
-router.post("/login", (req, res) => {
-  const { name, password } = req.body;
-  if (!name || !password) {
-    return res.status(400).render("index", { error: "Please enter both name and password." });
-  }
-  //Find or create the user in the database (Member 2)
-
-  req.session.userId = "some_user_id";
-  res.redirect("/dashboard");
-});
-router.post("/signup", (req, res) => {
-=======
 router.post("/login", async (req, res) => {
   const { name, password } = req.body;
   if (!name || !password) {
@@ -60,7 +42,6 @@ router.post("/login", async (req, res) => {
 });
 
 router.post("/signup", async (req, res) => {
->>>>>>> Stashed changes
   const { name, password } = req.body;
   if (!name || !password) {
     return res.status(400).render("signup", { error: "Please enter both fields." });
@@ -80,11 +61,17 @@ router.post("/signup", async (req, res) => {
   }
 });
 
-router.get("/dashboard", (req, res) => {
+router.get("/dashboard", async (req, res) => {
   if (!req.session.userId) {
     return res.redirect("/");
   }
-  res.render("dashboard");
+  try {
+    const user = await User.findById(req.session.userId);
+    res.render("dashboard", { user });
+  } catch (err) {
+    console.error(err);
+    res.render("dashboard", { user: null });
+  }
 });
 
 router.get("/profile", async (req, res) => {
