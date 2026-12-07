@@ -7,9 +7,10 @@
 </head>
 <body>
     <h1>Log a New Activity</h1>
+    <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
     <form action="/activities" method="post">
         <label>Activity Type:<br><input type="text" name="activityType"/></label><br>
-        <label>City:<br><input type="text" name="city"/></label><br>
+        <label>Location:<br><input type="text" name="location"/></label><br>
         <label>Date:<br><input type="date" name="date"/></label><br>
         <input type="submit" value="Save Activity"/>
     </form>
