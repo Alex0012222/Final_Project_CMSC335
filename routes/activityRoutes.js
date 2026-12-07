@@ -3,6 +3,15 @@
 const express = require("express");
 const router = express.Router();
 
+// Added User and Mongoose here
+
+const User = require("../models/profile");
+
+const mongoose = require("mongoose");
+
+// ends here
+
+
 function requireAuth(req, res, next) {
   if (!req.session.userId) {
     return res.redirect("/");
