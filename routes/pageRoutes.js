@@ -9,8 +9,6 @@ router.get("/", (req, res) => {
   res.render("index");
 });
 
-// Added these two for the new two pages
-
 router.get("/login", (req, res) => {
   res.render("login", { error: null });
 });
@@ -83,14 +81,14 @@ router.get("/profile", async (req, res) => {
     res.render("profile", { user });
   } catch (err) {
     console.error(err);
-    res.status(500).render("dashboard", { error: "Could not load profile." });
+    res.status(500).render("dashboard", { user: null, error: "Could not load profile." });
   }
 });
 
 router.post("/logout", (req, res) => {
   req.session.destroy((err) => {
     if (err) {
-      return res.status(500).render("dashboard", { error: "Failed to log out. Please try again." });
+      return res.status(500).render("dashboard", { user: null, error: "Failed to log out. Please try again." });
     }
     res.redirect("/");
   });
