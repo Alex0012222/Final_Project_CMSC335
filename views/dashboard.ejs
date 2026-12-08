@@ -12,19 +12,12 @@
 </head>
 
 <body>
-
-    <div class="header">
-        <img class="dashIcon" src="pic/icon.ico">
-
-        <a id="dashActive">Dashboard</a>
-        <a>Survey</a>
-        <a href="/profile">Profile</a>
-        
-    </div>
+    <%- include("header") %>
     <hr><br>
     <div id="imgDash">
     </div>
 
+    <%#
     <div class="urweather">
         <h2 class="DasSubtitles">What's the weather like in<br>your area?</h2>
 
@@ -34,17 +27,33 @@
             &lt;--- OPTIONAL: Add the weather of the user's location here ---&gt;
         </p>
     </div>
+    %>
 
     <div class="urweather">
         <h2 class="DasSubtitles">What's on your Schedule</h2>
-        <a href="/activities/new">+ Log New Activity</a>
+        <a class="logActivity" href="/activities/new">+ Log New Activity</a>
         <% if (locals.user && user.Schedule && user.Schedule.length > 0) { %>
-          <ul>
+          <ul class="scheduleList">
             <% user.Schedule.forEach(function(activity) { %>
-              <li>
-                <strong><%= activity.activityType %></strong> — <%= activity.location %> on <%= activity.date %>
-                <form action="/activities/<%= activity._id %>/delete" method="post" style="display:inline;">
-                  <button type="submit">Delete</button>
+              <li class="activityCard">
+                <h3><%= activity.activityType %></h3>
+                <p>📍 <%= activity.location %></p>
+                <p>📅 <%= activity.date %></p>
+
+                <div class="cardWeather">
+                  <% if (activity.forecast) { %>
+                    <p class="cardTemp"><%= activity.forecast.forecastTemp %>°F</p>
+                    <p class="cardDescription"><%= activity.forecast.weatherDescription %></p>
+                    <p>Feels like <%= activity.forecast.feelsLikeTemp %>°F</p>
+                    <p>Humidity <%= activity.forecast.humidity %>%</p>
+                    <p>Wind <%= activity.forecast.windSpeed %> mph</p>
+                  <% } else { %>
+                    <p>No forecast available</p>
+                  <% } %>
+                </div>
+
+                <form action="/activities/<%= activity._id %>/delete" method="post">
+                  <button type="submit" class="subottons">Delete</button>
                 </form>
               </li>
             <% }); %>
@@ -54,13 +63,6 @@
         <% } %>
     </div>
 
-
-
-
-
-
-
-
     <hr>
     <div class="mainFooter">
         <p class="link">🔗</p>
@@ -68,10 +70,6 @@
         <a href="https://careers.mcdonalds.com/" target="_blank">Careers</a>
         <a href="https://www.youtube.com/watch?v=N4KvafPbauw&list=RDN4KvafPbauw&start_radio=1" target="_blank">Help</a>
     </div>
-
-
-
-    
 
 </body>
 

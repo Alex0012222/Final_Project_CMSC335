@@ -3,17 +3,35 @@
 <head>
     <meta charset="utf-8">
     <title>New Activity</title>
+    <link rel="icon" type="image/png" href="/pic/icon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <h1>Log a New Activity</h1>
-    <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
-    <form action="/activities" method="post">
-        <label>Activity Type:<br><input type="text" name="activityType"/></label><br>
-        <label>Location:<br><input type="text" name="location"/></label><br>
-        <label>Date:<br><input type="date" name="date"/></label><br>
-        <input type="submit" value="Save Activity"/>
-    </form>
-    <a href="/dashboard">Back to Dashboard</a>
+    <%- include("header") %>
+    <hr>
+
+    <div class="pageBox">
+        <h1 class="pageTitle">Log a New Activity</h1>
+        <% if (error) { %><p style="color:red;"><%= error %></p><% } %>
+        <form action="/activities" method="post">
+            <fieldset class="signUpForm">
+                <label>Activity Type:<br><input type="text" name="activityType"/></label>
+                <label>Location:<br><input type="text" name="location" placeholder="e.g. 20742 or College Park, MD, US"/></label>
+                <label>Date:<br><input type="date" name="date"/></label>
+            </fieldset>
+            <br>
+            <input type="submit" value="Save Activity" class="subottons"/>
+        </form>
+        <p><a href="/dashboard">Back to Dashboard</a></p>
+    </div>
+
+    <hr>
+    <div class="mainFooter">
+        <p class="link">🔗</p>
+        <a href="about us">About us</a>
+        <a href="https://careers.mcdonalds.com/" target="_blank">Careers</a>
+        <a href="https://www.youtube.com/watch?v=N4KvafPbauw&list=RDN4KvafPbauw&start_radio=1" target="_blank">Help</a>
+    </div>
 </body>
 </html>

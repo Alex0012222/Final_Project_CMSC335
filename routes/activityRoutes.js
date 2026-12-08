@@ -16,7 +16,10 @@ function requireAuth(req, res, next) {
 // Must input city, state, country in the location parameter (e.g., "Los Angeles, CA, US") and date in YYYY-MM-DD format.
 async function getForecast(location, date) {
   const key = process.env.OPENWEATHER_API_KEY;
-  const url = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${key}`;
+  const isZip = /^\d{5}$/.test(location.trim());
+  const url = isZip
+    ? `https://api.openweathermap.org/geo/1.0/zip?zip=${location.trim()},US&appid=${key}`
+    : `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${key}`;
   try {
     // Fetch the latitude and longitude for the location
     const response = await fetch(url);
@@ -25,11 +28,10 @@ async function getForecast(location, date) {
     }
     const data = await response.json();
     // Check if the location was found
-    if (data.length === 0) {
+    if (!data || (Array.isArray(data) && data.length === 0)) {
       throw new Error("Location not found");
     }
-    // Fetch the weather forecast for the given date
-    const { lat, lon } = data[0];
+    const { lat, lon } = Array.isArray(data) ? data[0] : data;
     const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=imperial&appid=${key}`;
     const forecastResponse = await fetch(forecastUrl);
     if (!forecastResponse.ok) {
@@ -46,7 +48,13 @@ async function getForecast(location, date) {
       throw new Error("No forecast available for the specified date");
     }
     // Returning the temperature, feels like temperature, humidity, weather description, and wind speed for matched date.
-    return [forecastForDate.main.temp, forecastForDate.main.feels_like, forecastForDate.main.humidity, forecastForDate.weather[0].description, forecastForDate.wind.speed];
+    return {
+      forecastTemp: forecastForDate.main.temp,
+      feelsLikeTemp: forecastForDate.main.feels_like,
+      humidity: forecastForDate.main.humidity,
+      weatherDescription: forecastForDate.weather[0].description,
+      windSpeed: forecastForDate.wind.speed,
+    };
   } catch (error) {
     console.error("Failed to fetch weather data:", error);
     return null;
