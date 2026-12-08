@@ -46,7 +46,13 @@ async function getForecast(location, date) {
       throw new Error("No forecast available for the specified date");
     }
     // Returning the temperature, feels like temperature, humidity, weather description, and wind speed for matched date.
-    return [forecastForDate.main.temp, forecastForDate.main.feels_like, forecastForDate.main.humidity, forecastForDate.weather[0].description, forecastForDate.wind.speed];
+    return {
+      forecastTemp: forecastForDate.main.temp,
+      feelsLikeTemp: forecastForDate.main.feels_like,
+      humidity: forecastForDate.main.humidity,
+      weatherDescription: forecastForDate.weather[0].description,
+      windSpeed: forecastForDate.wind.speed,
+    };
   } catch (error) {
     console.error("Failed to fetch weather data:", error);
     return null;

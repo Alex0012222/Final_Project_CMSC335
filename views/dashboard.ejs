@@ -43,6 +43,12 @@
             <% user.Schedule.forEach(function(activity) { %>
               <li>
                 <strong><%= activity.activityType %></strong> — <%= activity.location %> on <%= activity.date %>
+                <% if (activity.forecast) { %>
+                  | <%= activity.forecast.weatherDescription %>,
+                  <%= activity.forecast.forecastTemp %>°F (feels like <%= activity.forecast.feelsLikeTemp %>°F),
+                  humidity <%= activity.forecast.humidity %>%,
+                  wind <%= activity.forecast.windSpeed %> mph
+                <% } %>
                 <form action="/activities/<%= activity._id %>/delete" method="post" style="display:inline;">
                   <button type="submit">Delete</button>
                 </form>
