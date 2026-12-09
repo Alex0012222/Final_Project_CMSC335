@@ -4,7 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<title>Dashboard</title>
-    <link rel="icon" type="image/png" href="/pic/icon.ico">
+    <link rel="icon" type="image/x-con" href="/pic/icon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
     %>
 
     <div class="urweather">
-        <h2 class="DasSubtitles">What's on your Schedule</h2>
+        <h2 class="DasSubtitles">What's on your <strong style="color: brown;">Schedule</strong></h2>
         <a class="logActivity" href="/activities/new">+ Log New Activity</a>
         <% if (locals.user && user.Schedule && user.Schedule.length > 0) { %>
           <ul class="scheduleList">
@@ -63,10 +63,10 @@
         <% } %>
     </div>
 
-    <hr>
+    <hr style="margin-top: 3rem;">
     <div class="mainFooter">
         <p class="link">🔗</p>
-        <a href="about us">About us</a>
+        <a href="/aboutUs">About us</a>
         <a href="https://careers.mcdonalds.com/" target="_blank">Careers</a>
         <a href="https://www.youtube.com/watch?v=N4KvafPbauw&list=RDN4KvafPbauw&start_radio=1" target="_blank">Help</a>
     </div>
