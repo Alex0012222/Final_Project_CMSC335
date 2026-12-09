@@ -17,6 +17,12 @@ router.get("/signup", (req, res) => {
   res.render("signup", { error: null });
 });
 
+router.get("/aboutUs", (req, res) => {
+  res.render("aboutUs");
+});
+
+
+
 router.post("/login", async (req, res) => {
   const { name, password } = req.body;
   if (!name || !password) {
