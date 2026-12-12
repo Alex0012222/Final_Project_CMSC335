@@ -6,8 +6,7 @@
 
 ## Submitted by:
 
-- Name: | directory ID:
-- Member 4 "Vincent"
+- Vincent Von Wachter | directory ID: vvonwach
 
 ## Group Members:
 
@@ -15,11 +14,11 @@
 - Name: (MEMBER 1) | (MEMBER 1)
 - Name: Alexander Alberto Villatoro Alfaro | directory ID: alex1482
 - Name: (MEMBER 2) | (MEMBER 2)
-- Name: (MEMBER 3) | (MEMBER 3)
+- Name: Vincent Von Wachter | directory ID: vvonwach
 
 ## Important Links (MEMBER 4)
 
-- **YouTube Video Link:** https://www.youtube.com/MyAmazingAPP
-- **APIs:** VideoApp (http:notrealvideoapp.what), SoundApp (http:notreadlsoundapp.what)
+- **YouTube Video Link:** https://youtu.be/2cfCTnckP5E
+- **APIs:** OpenWeatherMap (https://openweathermap.org/api)
 - **Contact Email:** alex1482@terpmail.umd.edu
-- **Deployed App Link:** https://notreal.what.terpNel/myApp
+- **Deployed App Link:** https://activity-planner-app.onrender.com/
