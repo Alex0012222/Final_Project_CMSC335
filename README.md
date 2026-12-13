@@ -11,7 +11,7 @@
 ## Group Members:
 
 - Name: | directory ID:
-- Name: (MEMBER 1) | (MEMBER 1)
+- Name: Binyam Wodajo | directory ID: bwodajo
 - Name: Alexander Alberto Villatoro Alfaro | directory ID: alex1482
 - Name: (MEMBER 2) | (MEMBER 2)
 - Name: Vincent Von Wachter | directory ID: vvonwach
