@@ -13,9 +13,7 @@
 - Name: | directory ID:
 - Name: Binyam Wodajo | directory ID: bwodajo
 - Name: Alexander Alberto Villatoro Alfaro | directory ID: alex1482
-- Name: (MEMBER 2) | (MEMBER 2)
 - Name: Vincent Von Wachter | directory ID: vvonwach
-- Name: (MEMBER 3) | (MEMBER 3)
 - Name: Asger Ditlev Otte | directory ID: aotte12-bit
 
 ## Important Links (MEMBER 4)
